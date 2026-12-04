@@ -424,4 +424,31 @@
 
       /* ── Safety net: anything already scrolled past (deep link, reload mid-page) must not stay hidden ── */
       window.setTimeout(() => {
-        $$('.reveal:not(.visible)').forEach(el => { if (el.getBoundingClientRect().bottom
+        $$('.reveal:not(.visible)').forEach(el => { if (el.getBoundingClientRect().bottom < 0) settle(el); });
+      }, 1500);
+      window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
+  }
+
+  /* ======================================================================
+     Boot
+     ====================================================================== */
+  if (root.classList.contains('motion-failed')) return;   // the head guard already gave up on us
+
+  try { initCadLayer(); } catch (err) { console.warn('[motion] CAD layer skipped:', err); }
+  try { initCardFx();   } catch (err) { console.warn('[motion] card FX skipped:', err); }
+
+  const { gsap, ScrollTrigger } = window;
+  if (gsap && ScrollTrigger) {
+    try {
+      initChoreography(gsap, ScrollTrigger);
+      root.classList.add('gsap');
+    } catch (err) {
+      console.warn('[motion] GSAP choreography failed; falling back to plain reveals:', err);
+      root.classList.add('motion-failed');                // CSS shows everything, un-animated
+    }
+  } else {
+    root.classList.add('no-gsap');                        // CDN blocked/offline: script.js's IntersectionObserver reveal runs instead
+  }
+})();
