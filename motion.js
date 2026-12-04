@@ -42,7 +42,7 @@
 
     // ── Section accents: registration marks + dimension line ──
     const hostSelectors = ['.hero', '.about', '.experience', '.archive-gallery',
-                           '.process-section', '.expertise', '.contact'];
+                           '.process-section', '.expertise', '.recognition', '.contact'];
     const accents = new WeakMap();
     const io = 'IntersectionObserver' in window
       ? new IntersectionObserver(onSectionBand, { rootMargin: '-18% 0px -18% 0px', threshold: 0 })
@@ -131,9 +131,10 @@
     const FRAME = '<i class="fx-edge t"></i><i class="fx-edge r"></i><i class="fx-edge b"></i><i class="fx-edge l"></i>' +
                   '<i class="fx-corner tl"></i><i class="fx-corner tr"></i><i class="fx-corner br"></i><i class="fx-corner bl"></i>';
 
-    const targets = $$('.company-gallery-card').map(host => ({
-      host, art: $('.company-logo-disc', host), tilt: false
-    })).filter(target => target.art);
+    const targets = [
+      ...$$('.company-gallery-card').map(host => ({ host, art: $('.company-logo-disc', host), tilt: false })),
+      ...$$('.recognition-card').map(host => ({ host, art: $('.recognition-media', host), tilt: false }))
+    ].filter(target => target.art);
 
     // Shared: one scroll listener marks every cached rect stale
     let rectsStale = false;
@@ -410,6 +411,11 @@
       /* ── Expertise: groups slide in from alternating sides ── */
       take('.skill-group.reveal').forEach((el, i) => slide(el, { x: narrow ? 0 : (i % 2 ? 56 : -56), y: narrow ? 28 : 18 }, { dur: 1.25, ease: EASE.latch }));
 
+      /* ── Recognition: each record drops onto its mount with a slight cant, then latches square ── */
+      take('.recognition-card.reveal').forEach((el, i) => slide(el,
+        { y: narrow ? 32 : 56, rotation: narrow ? 0 : (i % 2 ? 1.4 : -1.4) },
+        { dur: 1.3, ease: EASE.latch, delay: narrow ? 0 : (i % 2) * 0.1 }));
+
       /* ── Contact ── */
       take('.contact-panel.reveal').forEach(el => slide(el, { y: 80, scale: 0.985 }, { dur: 1.4, ease: EASE.latch, start: 'top 88%' }));
 
@@ -418,31 +424,4 @@
 
       /* ── Safety net: anything already scrolled past (deep link, reload mid-page) must not stay hidden ── */
       window.setTimeout(() => {
-        $$('.reveal:not(.visible)').forEach(el => { if (el.getBoundingClientRect().bottom < 0) settle(el); });
-      }, 1500);
-      window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-    }
-  }
-
-  /* ======================================================================
-     Boot
-     ====================================================================== */
-  if (root.classList.contains('motion-failed')) return;   // the head guard already gave up on us
-
-  try { initCadLayer(); } catch (err) { console.warn('[motion] CAD layer skipped:', err); }
-  try { initCardFx();   } catch (err) { console.warn('[motion] card FX skipped:', err); }
-
-  const { gsap, ScrollTrigger } = window;
-  if (gsap && ScrollTrigger) {
-    try {
-      initChoreography(gsap, ScrollTrigger);
-      root.classList.add('gsap');
-    } catch (err) {
-      console.warn('[motion] GSAP choreography failed; falling back to plain reveals:', err);
-      root.classList.add('motion-failed');                // CSS shows everything, un-animated
-    }
-  } else {
-    root.classList.add('no-gsap');                        // CDN blocked/offline: script.js's IntersectionObserver reveal runs instead
-  }
-})();
+        $$('.reveal:not(.visible)').forEach(el => { if (el.getBoundingClientRect().bottom
