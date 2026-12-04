@@ -984,3 +984,63 @@ html, body{ max-width: 100%; overflow-x: clip; }
 /* Northeastern University full wordmark inside the academic project disc. */
 .university-mark{ padding: 8%; }
 .university-mark img{ width: 94%; height: auto; max-height: 42%; object-fit: contain; border-radius: 0; filter: none; }
+
+
+
+
+/* ── Recognition: awards & certificates ────────────────────────────────────
+   Same card language as Expertise (card fill, hairline, blue mono labels) with
+   each record mounted on a small blueprint "stage". Media buttons open the
+   shared project lightbox (data-gallery="recognition").                      */
+.recognition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.recognition-card{position:relative;display:flex;flex-direction:column;min-width:0;background-color:var(--card);background-image:linear-gradient(145deg,rgba(17,29,40,.9),rgba(10,17,24,.9));border:1px solid var(--hairline);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.recognition-card:hover{transform:translateY(-4px);border-color:rgba(112,212,255,.35);box-shadow:0 18px 42px rgba(0,0,0,.28)}
+.recognition-card.is-award{border-color:rgba(112,212,255,.24)}
+.recognition-card.is-award::before{content:"";position:absolute;z-index:3;top:-1px;left:-1px;width:96px;height:2px;background:linear-gradient(90deg,var(--blue),rgba(112,212,255,0));pointer-events:none}
+
+.recognition-media{--pad:clamp(16px,2.4vw,28px);position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;border-bottom:1px solid var(--hairline);overflow:hidden;cursor:zoom-in;color:inherit;
+  background:
+    linear-gradient(var(--cad-line) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,var(--cad-line) 1px,transparent 1px) 0 0/28px 28px,
+    radial-gradient(ellipse at 50% 42%,#173044 0%,#0b1620 62%,#060c12 100%)}
+.recognition-media::before, .recognition-media::after{content:"";position:absolute;z-index:3;width:14px;height:14px;border:0 solid var(--cad-mark);pointer-events:none}
+.recognition-media::before{top:10px;right:10px;border-top-width:1px;border-right-width:1px}
+.recognition-media::after{bottom:10px;left:10px;border-bottom-width:1px;border-left-width:1px}
+.recognition-media img{--top:max(var(--pad),32px);position:absolute;top:var(--top);left:var(--pad);width:calc(100% - var(--pad)*2);height:calc(100% - var(--top) - var(--pad));object-fit:contain;
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,255,255,.18));transition:transform .6s var(--ease-mech),filter .4s ease}
+.recognition-card:hover .recognition-media img, .recognition-media:focus-visible img{transform:scale(1.035);filter:drop-shadow(0 20px 30px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(112,212,255,.22))}
+.recognition-media:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.recognition-fig{position:absolute;z-index:3;top:9px;left:12px;font:10px/1.6 var(--mono);letter-spacing:.14em;color:#8fb6cc}
+.recognition-view{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-38%);padding:11px 15px;border:1px solid rgba(116,216,255,.85);background:rgba(5,18,27,.86);color:#8bdfff;font:11px var(--mono);letter-spacing:.1em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.recognition-card:hover .recognition-view, .recognition-media:focus-visible .recognition-view{opacity:1;transform:translate(-50%,-50%)}
+
+.recognition-body{display:flex;flex:1;flex-direction:column;padding:24px 26px 26px}
+.recognition-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font:11px/1.6 var(--mono);letter-spacing:.12em;color:#8da1b0}
+.recognition-type{color:var(--blue)}
+.is-award .recognition-type{padding:3px 9px;border:1px solid rgba(112,212,255,.42);background:rgba(112,212,255,.08)}
+.recognition-card h3{margin:14px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.3;letter-spacing:-.035em;font-weight:600}
+.recognition-issuer{margin-top:8px;font:11px/1.6 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.recognition-issuer i{font-style:normal;color:#6a8497;padding:0 6px}
+.recognition-body>p{margin:14px 0 20px;color:var(--soft);font-size:13px;line-height:1.85}
+.recognition-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-top:auto}
+.recognition-link{flex:none;padding:0;border:0;background:none;color:#c2ced7;font:11px var(--mono);letter-spacing:.1em;cursor:pointer;transition:color .2s ease}
+.recognition-link span{color:var(--blue);padding-left:6px}
+.recognition-link:hover{color:var(--blue)}
+
+@media(max-width:900px){
+  .recognition-body{padding:20px 20px 22px}
+  .recognition-body>p{font-size:12px}
+}
+@media(max-width:640px){
+  .recognition-grid{grid-template-columns:1fr;gap:16px}
+  .recognition-body>p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .recognition-card, .recognition-media img, .recognition-view{transition:none}
+  .recognition-card:hover, .recognition-card:hover .recognition-media img{transform:none}
+}
+/* Five nav links + contact: tighten spacing just above the mobile-menu breakpoint so the nav never meets the brand. */
+@media(min-width:801px) and (max-width:1040px){.main-nav{gap:22px}}
+/* Lightbox: pin the image to the viewer box so portrait records (plaques) scale down instead of overflowing. */
+.gallery-viewer{overflow:hidden;max-width:100%}   /* aspect-ratio + fixed height made it ~630px wide on phones */
+.gallery-viewer > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
