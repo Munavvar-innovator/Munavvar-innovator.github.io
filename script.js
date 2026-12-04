@@ -235,7 +235,7 @@
         ['assets/images/tr-sa4-iso-view.png','Subassembly 4 — isometric view','assets/portfolio-source/HBL/TR-SA4/TR-SA4.pdf'],
         ['assets/images/tr-sa4-side-view.png','Subassembly 4 — side view','assets/portfolio-source/HBL/TR-SA4/TR-SA4.pdf'],
         ['assets/images/tr-sa4-top-view.png','Subassembly 4 — top view','assets/portfolio-source/HBL/TR-SA4/TR-SA4.pdf'],
-        ['assets/images/recognition/mjcet-hbl-take-out-robot-award-2022.jpg','Recognition — MJCET Mechanical Engineering award for the Take-Out Robot, 2021–22','']
+        ['assets/images/mjcet-hbl-take-out-robot-award-2022.jpg','Recognition — MJCET Mechanical Engineering award for the Take-Out Robot, 2021–22','']
       ]
     },
     vir: {
@@ -276,8 +276,8 @@
       images: [
         ['assets/images/2020-photo-6.jpg','ABU Robocon 2020 — competition robot on the field','assets/portfolio-source/ROBOCON/2020/design%20details%202020%20document%20%28Final%20draft%29.pdf'],
         ['assets/images/2021-photo-3.jpeg','ABU Robocon 2021 — competition team and robot display','assets/portfolio-source/ROBOCON/2021/Design%20Details%20Document%20TRM-2021.pdf'],
-        ['assets/images/recognition/robocon-cae-integration-head-2022.jpg','Recognition — CAE Integration Head appreciation plaque, 2021–22',''],
-        ['assets/images/recognition/dd-robocon-2020-iit-delhi.jpg','DD-Robocon 2020 Online Festival certificate — IIT Delhi, Oct 2020','']
+        ['assets/images/robocon-cae-integration-head-2022.jpg','Recognition — CAE Integration Head appreciation plaque, 2021–22',''],
+        ['assets/images/dd-robocon-2020-iit-delhi.jpg','DD-Robocon 2020 Online Festival certificate — IIT Delhi, Oct 2020','']
       ]
     }
     ,
@@ -315,10 +315,10 @@
     title: 'Awards & Certificates',
     description: 'Original award plaques and certificates from Team Robocon MJCET, the MJCET Mechanical Engineering Department, IIT Delhi, and the MJCET Computer Science & Engineering Department.',
     images: [
-      ['assets/images/recognition/robocon-cae-integration-head-2022.jpg', 'Team Robocon MJCET — CAE Integration Head appreciation plaque, 2021–22', ''],
-      ['assets/images/recognition/mjcet-hbl-take-out-robot-award-2022.jpg', 'MJCET Mechanical Engineering — Take-Out Robot R&D contribution award, 2021–22', ''],
-      ['assets/images/recognition/dd-robocon-2020-iit-delhi.jpg', 'DD-Robocon 2020 Online Festival — IIT Delhi, 27 October 2020', ''],
-      ['assets/images/recognition/hack-revolution-2020.jpg', 'Hack Revolution — MJCET CSE Department, 19 January 2020', '']
+      ['assets/images/robocon-cae-integration-head-2022.jpg', 'Team Robocon MJCET — CAE Integration Head appreciation plaque, 2021–22', ''],
+      ['assets/images/mjcet-hbl-take-out-robot-award-2022.jpg', 'MJCET Mechanical Engineering — Take-Out Robot R&D contribution award, 2021–22', ''],
+      ['assets/images/dd-robocon-2020-iit-delhi.jpg', 'DD-Robocon 2020 Online Festival — IIT Delhi, 27 October 2020', ''],
+      ['assets/images/hack-revolution-2020.jpg', 'Hack Revolution — MJCET CSE Department, 19 January 2020', '']
     ]
   };
 
