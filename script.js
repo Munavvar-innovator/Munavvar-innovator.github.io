@@ -234,7 +234,8 @@
         ['assets/images/tr-sa3-top-view-sa3.png','Subassembly 3 — top view','assets/portfolio-source/HBL/TR-SA3/TR-SA3.pdf'],
         ['assets/images/tr-sa4-iso-view.png','Subassembly 4 — isometric view','assets/portfolio-source/HBL/TR-SA4/TR-SA4.pdf'],
         ['assets/images/tr-sa4-side-view.png','Subassembly 4 — side view','assets/portfolio-source/HBL/TR-SA4/TR-SA4.pdf'],
-        ['assets/images/tr-sa4-top-view.png','Subassembly 4 — top view','assets/portfolio-source/HBL/TR-SA4/TR-SA4.pdf']
+        ['assets/images/tr-sa4-top-view.png','Subassembly 4 — top view','assets/portfolio-source/HBL/TR-SA4/TR-SA4.pdf'],
+        ['assets/images/recognition/mjcet-hbl-take-out-robot-award-2022.jpg','Recognition — MJCET Mechanical Engineering award for the Take-Out Robot, 2021–22','']
       ]
     },
     vir: {
@@ -274,7 +275,9 @@
       documents: galleryDocuments.robocon,
       images: [
         ['assets/images/2020-photo-6.jpg','ABU Robocon 2020 — competition robot on the field','assets/portfolio-source/ROBOCON/2020/design%20details%202020%20document%20%28Final%20draft%29.pdf'],
-        ['assets/images/2021-photo-3.jpeg','ABU Robocon 2021 — competition team and robot display','assets/portfolio-source/ROBOCON/2021/Design%20Details%20Document%20TRM-2021.pdf']
+        ['assets/images/2021-photo-3.jpeg','ABU Robocon 2021 — competition team and robot display','assets/portfolio-source/ROBOCON/2021/Design%20Details%20Document%20TRM-2021.pdf'],
+        ['assets/images/recognition/robocon-cae-integration-head-2022.jpg','Recognition — CAE Integration Head appreciation plaque, 2021–22',''],
+        ['assets/images/recognition/dd-robocon-2020-iit-delhi.jpg','DD-Robocon 2020 Online Festival certificate — IIT Delhi, Oct 2020','']
       ]
     }
     ,
@@ -305,6 +308,17 @@
     images: [
       ['assets/images/dc-motor-control-simulink.png', 'DC motor control — Simulink model and Arduino I/O configuration', ''],
       ['assets/images/submarine-proposal-concept.jpg', '2D submarine model — concept illustration from the original proposal', 'assets/portfolio-source/LINEARIZATION, MODELING AND CONTROL OF A  2D SUBMARINE MODEL/ME 5659 Project Proposal.pdf']
+    ]
+  };
+  companyGalleries.recognition = {
+    kicker: 'RECOGNITION · 2020–2022',
+    title: 'Awards & Certificates',
+    description: 'Original award plaques and certificates from Team Robocon MJCET, the MJCET Mechanical Engineering Department, IIT Delhi, and the MJCET Computer Science & Engineering Department.',
+    images: [
+      ['assets/images/recognition/robocon-cae-integration-head-2022.jpg', 'Team Robocon MJCET — CAE Integration Head appreciation plaque, 2021–22', ''],
+      ['assets/images/recognition/mjcet-hbl-take-out-robot-award-2022.jpg', 'MJCET Mechanical Engineering — Take-Out Robot R&D contribution award, 2021–22', ''],
+      ['assets/images/recognition/dd-robocon-2020-iit-delhi.jpg', 'DD-Robocon 2020 Online Festival — IIT Delhi, 27 October 2020', ''],
+      ['assets/images/recognition/hack-revolution-2020.jpg', 'Hack Revolution — MJCET CSE Department, 19 January 2020', '']
     ]
   };
 
@@ -341,11 +355,11 @@
         button.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
       });
     }
-    function openCompanyGallery(key, trigger) {
+    function openCompanyGallery(key, trigger, startIndex = 0) {
       const data = companyGalleries[key];
       if (!data) return;
       activeGallery = data;
-      activeIndex = 0;
+      activeIndex = startIndex;
       previousFocus = trigger || document.activeElement;
       const companyLogo = $('#galleryCompanyLogo');
       if (companyLogo) {
@@ -404,7 +418,7 @@
         button.addEventListener('click', () => showGalleryImage(index));
         thumbnails.append(button);
       });
-      if (data.images.length) showGalleryImage(0);
+      if (data.images.length) showGalleryImage(activeIndex);
       galleryModal.classList.add('open');
       galleryModal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('gallery-open');
@@ -418,7 +432,8 @@
       activeGallery = null;
       previousFocus?.focus?.();
     }
-    $$('[data-gallery]').forEach(button => button.addEventListener('click', () => openCompanyGallery(button.dataset.gallery, button)));
+    $$('[data-gallery]').forEach(button => button.addEventListener('click', () =>
+      openCompanyGallery(button.dataset.gallery, button, Number(button.dataset.galleryIndex) || 0)));
     $$('[data-gallery-close]', galleryModal).forEach(button => button.addEventListener('click', closeCompanyGallery));
     $('.gallery-prev', galleryModal)?.addEventListener('click', () => showGalleryImage(activeIndex - 1));
     $('.gallery-next', galleryModal)?.addEventListener('click', () => showGalleryImage(activeIndex + 1));
